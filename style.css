@@ -185,6 +185,7 @@ h2 em { font-weight: 600; font-style: italic; color: var(--ink-soft); }
 .feature-flip .feature-visual:hover { transform: rotate(0deg); }
 .feature-flip h3 { font-size: clamp(32px, 3.8vw, 46px); }
 .feature-flip + .feature { margin: 52px 0 0; }
+.feature + .feature-flip { margin-top: 52px; }
 .more { margin-top: 34px; text-align: center; color: var(--ink-soft); }
 .more a { font-weight: 700; color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
