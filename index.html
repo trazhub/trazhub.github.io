@@ -99,6 +99,9 @@
         <p class="hand kicker">01 / the work</p>
         <h2 id="workTitle">Things I’ve made <em>(and shipped)</em></h2>
         <p class="hand aside">most of it is Minecraft’s fault.</p>
+        <div class="work-cube" id="workCube" data-stage="cube">
+          <p class="hand cube-note" aria-hidden="true">spin me ↺</p>
+        </div>
       </header>
 
       <article class="feature reveal">
@@ -141,43 +144,49 @@
       </aside>
       </div>
 
-      <div class="grid">
-        <article class="card reveal">
-          <p class="tag">web · 2026</p>
-          <h3>TrazHub</h3>
-          <p>This site. A link hub and portfolio with a live Discord and Spotify presence card, a built-in meeting booking flow, and stickers you can drag around.</p>
-          <ul class="chips"><li>Vite</li><li>Lanyard</li><li>CSS</li></ul>
-          <div class="links"><a href="https://github.com/trazhub/socialss" target="_blank" rel="noopener">Source ↗</a></div>
-        </article>
-        <article class="card reveal">
-          <p class="tag">web · college fest</p>
-          <h3>Lakshay 2026 portal</h3>
-          <p>A registration portal for a college fest: real-time validation, category filters (Sports, Cultural, E-Sports) and an admin dashboard. Built with Akshat Mehta.</p>
-          <ul class="chips"><li>Next.js 15</li><li>Prisma</li><li>PostgreSQL</li><li>Tailwind</li></ul>
-          <div class="links"><a href="https://lakshay-2026.vercel.app" target="_blank" rel="noopener">Live ↗</a></div>
-        </article>
-        <article class="card reveal">
-          <p class="tag">web · art &amp; fashion</p>
-          <h3>aRGe</h3>
-          <p>The website for aRGe, a wearable-art and streetwear collective running live painting experiences in Delhi.</p>
-          <ul class="chips"><li>Web</li><li>Design</li></ul>
-          <div class="links"><a href="https://arge.in" target="_blank" rel="noopener">arge.in ↗</a><a href="https://github.com/trazhub/Arge" target="_blank" rel="noopener">Source ↗</a></div>
-        </article>
-        <article class="card reveal">
-          <p class="tag">minecraft · server mod</p>
-          <h3>WaypointsLite</h3>
-          <p>Personal waypoints and click-through teleport requests for non-OP players, without handing out full essentials-style permissions. Also a server-side Fabric port.</p>
-          <ul class="chips"><li>Java</li><li>PaperMC</li><li>Fabric</li></ul>
-          <div class="links"><a href="https://github.com/trazhub/waypointslite-fabric" target="_blank" rel="noopener">Source ↗</a></div>
-        </article>
-        <article class="card reveal">
-          <p class="tag">minecraft · performance</p>
-          <h3>XPMerger</h3>
-          <p>Merges nearby XP orbs to cut entity lag from wither farms and mob grinders, with an instant merge plus a spatial-grid sweep.</p>
-          <ul class="chips"><li>Java</li><li>PaperMC</li><li>Maven</li></ul>
-          <div class="links"><a href="https://github.com/trazhub/xpmerger" target="_blank" rel="noopener">Source ↗</a></div>
-        </article>
-      </div>
+      <article class="feature feature-flip reveal">
+        <a class="feature-visual" href="https://imposter.voxelport.in/" target="_blank" rel="noopener" aria-label="Play Who’s the Impostor?">
+          <span class="tape tape-l" aria-hidden="true"></span>
+          <img src="./assets/imposter.png" width="1440" height="820" alt="Home screen of Who’s the Impostor?, with the steps Watch, Describe and Vote above Create Room and Join Room buttons" loading="lazy" />
+        </a>
+        <div class="feature-copy">
+          <p class="tag">2026 · multiplayer party game</p>
+          <h3>Who’s the Impostor?</h3>
+          <p>
+            Everyone watches a short clip, but one player secretly gets a different one. Take turns describing what you
+            saw, then vote out the impostor. Play from a laptop or a phone with a room code. The server keeps each
+            player’s clip and role private, so nobody can peek.
+          </p>
+          <ul class="chips" aria-label="Technologies">
+            <li>Next.js</li><li>TypeScript</li><li>Socket.IO</li><li>Prisma</li><li>PostgreSQL</li><li>Docker</li>
+          </ul>
+          <div class="links">
+            <a class="btn btn-primary" href="https://imposter.voxelport.in/" target="_blank" rel="noopener">Play it ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="feature reveal">
+        <a class="feature-visual" href="https://studio.voxelport.in/" target="_blank" rel="noopener" aria-label="Open VoxelOverlays">
+          <span class="tape tape-l" aria-hidden="true"></span>
+          <img src="./assets/voxeloverlays.png" width="1440" height="820" alt="Home page of VoxelOverlays, with the headline Animated overlays for your stream, in minutes, above a preview of a subscriber goal and a countdown" loading="lazy" />
+        </a>
+        <div class="feature-copy">
+          <p class="tag">new · 2026 · stream overlay studio</p>
+          <h3>VoxelOverlays</h3>
+          <p>
+            A free studio for making animated stream overlays in the browser: countdowns, social rotators, goal bars
+            and tickers. Design one, copy its link and paste it into OBS. No account and no watermark, and goals can
+            count from Twitch, YouTube or Kick.
+          </p>
+          <ul class="chips" aria-label="Technologies">
+            <li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Cloudflare Workers</li><li>WebSockets</li>
+          </ul>
+          <div class="links">
+            <a class="btn btn-primary" href="https://studio.voxelport.in/" target="_blank" rel="noopener">Open the studio ↗</a>
+            <a class="btn" href="https://github.com/trazhub/stream-overlay-studio" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
       <p class="more reveal">The rest of the pile is on <a href="https://github.com/trazhub" target="_blank" rel="noopener">github.com/trazhub</a>.</p>
     </section>
 
@@ -197,33 +206,34 @@
           </div>
         </div>
         <div class="sticker-sheet" aria-hidden="true">
+          <div class="sticker-stage" data-stage="stickers"></div>
           <span class="pix" data-pix="block"></span>
           <span class="pix" data-pix="pickaxe"></span>
           <span class="pix" data-pix="gem"></span>
           <span class="pix" data-pix="heart"></span>
-          <p class="hand">a tiny sticker sheet, drawn in code</p>
+          <p class="hand"><span class="flat-note">a tiny sticker sheet, drawn in code</span><span class="voxel-note">poke them · drag to spin · click to smash</span></p>
         </div>
       </div>
       <div class="reels-wrap">
         <header class="reels-head reveal">
           <p class="hand kicker">straight from Instagram</p>
           <h3>Recent edits</h3>
-          <p>These play right here, from my <a href="https://www.instagram.com/garvzero/" target="_blank" rel="noopener">@garvzero</a> account. Tap one to watch.</p>
+          <p>Edits from my <a href="https://www.instagram.com/garvzero/" target="_blank" rel="noopener">@garvzero</a> account. They play on their own as you scroll; tap one for sound.</p>
         </header>
         <div class="reels" id="reels">
-          <figure class="reel reveal" data-ig="Dd4P5R6TuAg">
+          <figure class="reel reveal" data-video="subway">
             <span class="tape" aria-hidden="true"></span>
-            <div class="reel-frame"></div>
+            <div class="reel-frame"><button class="sound-btn" type="button" aria-pressed="false">sound off</button></div>
             <figcaption><span class="hand">Subway scene</span><a href="https://www.instagram.com/reel/Dd4P5R6TuAg/" target="_blank" rel="noopener">Open on Instagram ↗</a></figcaption>
           </figure>
-          <figure class="reel reveal" data-ig="DdPVuxSxrZA">
+          <figure class="reel reveal" data-video="kaajal">
             <span class="tape" aria-hidden="true"></span>
-            <div class="reel-frame"></div>
+            <div class="reel-frame"><button class="sound-btn" type="button" aria-pressed="false">sound off</button></div>
             <figcaption><span class="hand">Uski aankhon mein failaa kaajal</span><a href="https://www.instagram.com/reel/DdPVuxSxrZA/" target="_blank" rel="noopener">Open on Instagram ↗</a></figcaption>
           </figure>
-          <figure class="reel reveal" data-ig="DcdRmPtzVvD">
+          <figure class="reel reveal" data-video="comeback">
             <span class="tape" aria-hidden="true"></span>
-            <div class="reel-frame"></div>
+            <div class="reel-frame"><button class="sound-btn" type="button" aria-pressed="false">sound off</button></div>
             <figcaption><span class="hand">Comeback era!</span><a href="https://www.instagram.com/reel/DcdRmPtzVvD/" target="_blank" rel="noopener">Open on Instagram ↗</a></figcaption>
           </figure>
         </div>
@@ -241,7 +251,7 @@
           <p>
             Hi, I’m Garv. I like taking a project from a blank file to something live: apps, relays, link pages,
             real-time widgets, 3D backgrounds, small tools. I study Game Design &amp; AR/VR at Poornima University
-            in Jaipur, I lead a team at AIESEC in India, and I’m building VoxelPort, a free tool that puts Minecraft
+            in Jaipur, I manage social media for arge.in, and I’m building VoxelPort, a free tool that puts Minecraft
             servers online without port forwarding.
           </p>
           <p>I work with code and with 3D, and I’m most useful where the two overlap.</p>
@@ -254,14 +264,14 @@
         </div>
 
         <ol class="timeline reveal">
-          <li><span class="when hand">2026 — now</span><h3>Founder, VoxelPort</h3><p>Solo founder and developer of a free, open-source Minecraft hosting tool: desktop app, Android beta, relay, website and community.</p></li>
-          <li><span class="when hand">May 2026 — now</span><h3>Team Lead, AIESEC in India</h3><p>Leading a small team out of the Rajkot chapter, after joining as a member in January 2026 — team management and building out the leadership bench.</p></li>
-          <li><span class="when hand">Jun 2026 — now</span><h3>Software Engineer, Genat Water</h3><p>Part-time engineering work — Java and software infrastructure, remote out of New Delhi.</p></li>
-          <li><span class="when hand">Jul 2025 — now</span><h3>Social Media Manager, Jagniv</h3><p>Running the social accounts end to end plus backend work on the website, fully remote.</p></li>
-          <li><span class="when hand">Jun 2025</span><h3>AIESEC Global Volunteer, Menoufia, Egypt</h3><p>A month-long international internship on-site in Egypt, working alongside professional designers and artists on a project contributing to UN SDG Goal 8 — arranged through AIESEC in Jaipur.</p></li>
-          <li><span class="when hand">Apr 2025 — now</span><h3>Student Representative, Poornima University</h3><p>Core member of the Equal Opportunity Cell, working on anti-discrimination policy and inclusivity across academics and campus life.</p></li>
-          <li><span class="when hand">Nov 2024 — now</span><h3>Vice Captain, Students’ Council</h3><p>Event development and management for the council at Poornima University, Jaipur.</p></li>
-          <li><span class="when hand">Aug 2024 — now</span><h3>Game Design &amp; AR/VR Student, Poornima University</h3><p>Coursework in 3D visualization and animation design alongside everything else above.</p></li>
+          <li><span class="when hand">Jun 2026 — now</span><h3>Founder, VoxelPort</h3><p>Self-employed. I build and run VoxelPort, a free, open-source app (an Electron desktop app plus a Go relay in India) that lets people host Minecraft servers from a PC or an Android phone without port forwarding, even behind Jio/Airtel CGNAT. I also made the React website, a TypeScript Discord bot with AI-assisted support tickets, and the release pipeline.</p></li>
+          <li><span class="when hand">Jul 2025 — now</span><h3>Social Media Manager, arge.in</h3><p>Full-time, remote. Managing the social media accounts and doing backend work on the website.</p></li>
+          <li><span class="when hand">Aug 2024 — now</span><h3>Game Design &amp; AR/VR Student, Poornima University</h3><p>Full-time in Jaipur, with coursework in 3D visualization and animation design.</p></li>
+          <li><span class="when hand">Jan 2024 — Sep 2026</span><h3>Software Engineer, Local Miner</h3><p>Full-time and remote, out of New Delhi. Java and software infrastructure for LocalM, the Minecraft hosting tool that led to VoxelPort.</p></li>
+          <li><span class="when hand">Apr 2025 — Aug 2026</span><h3>Student Representative, Poornima University</h3><p>Member of the Equal Opportunity Cell, working against discrimination on the basis of caste, gender, religion, disability and socio-economic background, and on inclusivity across academics and campus life.</p></li>
+          <li><span class="when hand">Dec 2025 — May 2026</span><h3>Team Leader, AIESEC in India</h3><p>Part-time and hybrid. I joined as a member in December 2025 and led a team from February to May 2026.</p></li>
+          <li><span class="when hand">Jun 2025 — Jul 2025</span><h3>Intern, AIESEC in Egypt</h3><p>Selected for the AIESEC Global Volunteer program in Menoufia, Egypt: on-site volunteering and graphic design on a real-world project contributing to UN SDG Goal 8.</p></li>
+          <li><span class="when hand">Sep 2024 — Mar 2025</span><h3>Vice Captain, Students’ Council</h3><p>Event management and development for the Students’ Council at Poornima University, Jaipur.</p></li>
         </ol>
       </div>
     </section>
@@ -290,7 +300,7 @@
           <ul class="now-list">
             <li>shipping VoxelPort updates and the Android beta</li>
             <li>growing the VoxelPort Discord and support tickets</li>
-            <li>leading a team at AIESEC in India</li>
+            <li>running social media for arge.in</li>
             <li>studying Game Design &amp; AR/VR</li>
           </ul>
         </div>
@@ -328,6 +338,18 @@
         <li><a href="https://steamcommunity.com/id/Trazhub/" target="_blank" rel="noopener">Steam</a></li>
         <li><a href="https://open.spotify.com/user/31tj6hgdeqe5tgzupl4kcyjcn5ye" target="_blank" rel="noopener">Spotify</a></li>
       </ul>
+
+      <div class="sandbox-wrap reveal" id="sandboxWrap" hidden>
+        <div class="sandbox-head">
+          <p class="hand sandbox-title">before you go, build something.</p>
+          <p class="sandbox-help"><span class="for-mouse">click to place · click a side to build next to it · right-click to break · keys 1–6 pick a block</span><span class="for-touch">tap to place · hold a block to break it</span></p>
+        </div>
+        <div class="sandbox" id="sandbox" data-stage="sandbox"></div>
+        <div class="sandbox-bar">
+          <div class="hotbar" id="hotbar" role="group" aria-label="Pick a block"></div>
+          <button class="link-btn" id="sandboxClear" type="button">clear the pile</button>
+        </div>
+      </div>
     </section>
   </main>
 

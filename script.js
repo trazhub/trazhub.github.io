@@ -1,3 +1,5 @@
+import { PIXELS } from "./src/pixels.js";
+
 const USER_ID = "835584835443228702";
 const LANYARD_REST_URL = `https://api.lanyard.rest/v1/users/${USER_ID}`;
 const LANYARD_SOCKET_URL = "wss://api.lanyard.rest/socket";
@@ -104,25 +106,6 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 
 /* ------------------------------------------------------------------ pixel stickers (drawn from text grids) */
 
-const PIXELS = {
-  heart: {
-    pal: { X: "#d9432b", o: "#ff9b86", k: "#7e1f10" },
-    grid: [".kk...kk.", "kXXk.kXXk", "kXoXkXXXk", "kXXXXXXXk", ".kXXXXXk.", "..kXXXk..", "...kXk...", "....k...."],
-  },
-  pickaxe: {
-    pal: { G: "#8e949c", g: "#c9ced4", B: "#8a5a2b", b: "#b07a3e", k: "#2b2b2b" },
-    grid: ["..kkkkkkk..", ".kGggggggGk.", "kGGkkbBkkGGk", "kGk..bB..kGk", "kk...bB...kk", ".....bB.....", ".....bB.....", ".....bB.....", ".....bB.....", ".....kk....."],
-  },
-  block: {
-    pal: { G: "#5cae45", g: "#7ccb5e", D: "#8a5a35", d: "#6f4526", k: "#2b2b2b" },
-    grid: ["kkkkkkkkkk", "kGgGGgGGgk", "kGGgGGGgGk", "kgGGGgGGGk", "kDdDDDdDDk", "kDDDdDDDdk", "kdDDDDdDDk", "kDDdDDDDDk", "kDDDDdDdDk", "kkkkkkkkkk"],
-  },
-  gem: {
-    pal: { C: "#35c8e0", c: "#b5f3fb", B: "#1f8fa8", k: "#17566a" },
-    grid: ["...kkkkk...", "..kcCCCCk..", ".kcCCCCCCk.", "kcCCCCCCCBk", "kCCCCCCCBBk", ".kCCCCCBBk.", "..kCCCBBk..", "...kCBBk...", "....kBk...."],
-  },
-};
-
 $$("[data-pix]").forEach((el) => {
   const def = PIXELS[el.dataset.pix];
   if (!def) return;
@@ -162,42 +145,140 @@ $$("[data-drag]").forEach((el) => {
   el.addEventListener("pointercancel", drop);
 });
 
-/* ------------------------------------------------------------------ Instagram reels (official embeds, loaded when near) */
+/* ------------------------------------------------------------------ 3D toys (three.js is only fetched when one is near the screen) */
 
-// To show a newer post, copy its code from the URL (instagram.com/reel/THIS_PART/) into a figure with data-ig in index.html.
-const reelsBox = $("#reels");
-if (reelsBox) {
-  whenVisible(reelsBox, () => {
-    $$(".reel", reelsBox).forEach((fig) => {
-      const frame = $(".reel-frame", fig);
-      const code = fig.dataset.ig;
-      if (!frame || !code) return;
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.instagram.com/reel/${code}/embed/`;
-      iframe.title = `Instagram video: ${$(".hand", fig)?.textContent || code}`;
-      iframe.loading = "lazy";
-      iframe.allowFullscreen = true;
-      iframe.setAttribute("scrolling", "no");
-      iframe.setAttribute("allow", "encrypted-media; fullscreen; picture-in-picture");
-      frame.append(iframe);
-    });
-  }, "300px");
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
-  // Instagram's player reports its real height, so each frame fits its video with no blank space.
-  window.addEventListener("message", (e) => {
-    if (e.origin !== "https://www.instagram.com") return;
-    let data = e.data;
-    try {
-      if (typeof data === "string") data = JSON.parse(data);
-    } catch {
-      return;
-    }
-    const height = data?.type === "MEASURE" ? Number(data.details?.height) : 0;
-    if (!height) return;
-    $$("iframe", reelsBox).forEach((f) => {
-      if (f.contentWindow === e.source) f.parentElement.style.height = `${Math.round(height)}px`;
-    });
+if (webglAvailable()) {
+  document.documentElement.classList.add("webgl");
+  const sandboxWrap = $("#sandboxWrap");
+  if (sandboxWrap) sandboxWrap.hidden = false;
+
+  const loaders = {
+    cube: () => import("./src/three/cube.js").then((m) => m.mountCube),
+    stickers: () => import("./src/three/stickers.js").then((m) => m.mountStickers),
+    sandbox: () => import("./src/three/sandbox.js").then((m) => m.mountSandbox),
+  };
+  $$("[data-stage]").forEach((host) => {
+    whenVisible(host, async () => {
+      try {
+        const mount = await loaders[host.dataset.stage]();
+        if (host.dataset.stage === "sandbox") mount(host, { hotbar: $("#hotbar"), clearBtn: $("#sandboxClear") });
+        else mount(host);
+        if (host.dataset.stage === "stickers") host.closest(".sticker-sheet")?.classList.add("is-3d");
+      } catch (err) {
+        console.warn("3D scene failed to load", err);
+        // fall back to the flat page
+        document.documentElement.classList.remove("webgl");
+        if (sandboxWrap) sandboxWrap.hidden = true;
+      }
+    }, "350px");
   });
+}
+
+/* ------------------------------------------------------------------ cursor tilt on cards */
+
+if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  $$(".feature-visual, .desk-item, .sticky, .timeline li, .reel").forEach((el) => {
+    el.classList.add("tilt");
+    const strength = el.matches(".timeline li") ? 4 : 9;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--tilt-x", `${(0.5 - py) * strength}deg`);
+      el.style.setProperty("--tilt-y", `${(px - 0.5) * strength}deg`);
+      el.style.setProperty("--glare-x", `${px * 100}%`);
+      el.style.setProperty("--glare-y", `${py * 100}%`);
+      el.classList.add("is-tilting");
+    });
+    el.addEventListener("pointerleave", () => el.classList.remove("is-tilting"));
+  });
+}
+
+/* ------------------------------------------------------------------ timeline: a pen line that follows your scroll */
+
+const timeline = $(".timeline");
+if (timeline) {
+  const items = $$("li", timeline);
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const r = timeline.getBoundingClientRect();
+    const mark = window.innerHeight * 0.62;
+    const progress = Math.min(1, Math.max(0, (mark - r.top) / r.height));
+    timeline.style.setProperty("--progress", progress.toFixed(4));
+    items.forEach((li) => li.classList.toggle("is-passed", li.getBoundingClientRect().top + 22 < mark));
+  };
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(paint);
+    }
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  paint();
+}
+
+/* ------------------------------------------------------------------ edits (self-hosted videos in public/videos) */
+
+// To add an edit: put NAME.mp4 and a NAME.jpg cover in public/videos/, then add a figure with data-video="NAME" in index.html.
+const reels = $$(".reel[data-video]");
+const reelVideos = [];
+
+function setSound(video, on) {
+  reelVideos.forEach((v) => {
+    const isThis = v === video && on;
+    v.muted = !isThis;
+    const btn = $(".sound-btn", v.parentElement);
+    btn?.setAttribute("aria-pressed", String(isThis));
+    if (btn) btn.textContent = isThis ? "sound on" : "sound off";
+    v.closest(".reel")?.classList.toggle("is-loud", isThis);
+  });
+  if (on && video.paused) video.play().catch(() => {});
+}
+
+reels.forEach((fig) => {
+  const frame = $(".reel-frame", fig);
+  const name = fig.dataset.video;
+  const video = document.createElement("video");
+  video.poster = `videos/${name}.jpg`;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "none";
+  video.setAttribute("aria-label", `Video: ${$(".hand", fig)?.textContent || name}`);
+  frame.prepend(video);
+  reelVideos.push(video);
+
+  const toggle = () => setSound(video, video.muted);
+  video.addEventListener("click", toggle);
+  $(".sound-btn", frame)?.addEventListener("click", toggle);
+});
+
+// Each edit plays (muted) while it is mostly on screen and pauses when it leaves.
+if (reelVideos.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) v.src = `videos/${v.closest(".reel").dataset.video}.mp4`;
+        if (!reduceMotion || !v.muted) v.play().catch(() => {});
+      } else {
+        v.pause();
+        if (!v.muted) setSound(v, false);
+      }
+    }
+  }, { threshold: 0.55 });
+  reelVideos.forEach((v) => io.observe(v));
 }
 
 /* ------------------------------------------------------------------ share + spark */
